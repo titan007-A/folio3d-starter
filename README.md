@@ -12,7 +12,7 @@ portfolio code from the builder, and writes the finished page to `dist/index.htm
 2. In Vercel, open this project, then **Settings**, **Environment Variables**, and replace the value of `FOLIO3D_PORTFOLIO`.
 3. Open **Deployments** and press **Redeploy** on the latest one.
 
-A whole share link (`https://folio3d-three.vercel.app/p.html#...`) works as the value too.
+A whole share link works as the value too, short (`https://folio3d-three.vercel.app/s/...`) or long (`.../p.html#...`).
 
 ## Your own domain
 

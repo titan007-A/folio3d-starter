@@ -5,7 +5,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const HOME = "https://folio3d-three.vercel.app";
 const raw = (process.env.FOLIO3D_PORTFOLIO || "").trim();
-const code = raw.includes("#") ? raw.slice(raw.indexOf("#") + 1) : raw;   // the code alone, or a whole share link
+// The code alone, a whole long share link (the code is after the #), or a short link (/s/...), whose page has it built in.
+let code = raw.includes("#") ? raw.slice(raw.indexOf("#") + 1) : raw;
+if (/^https?:\/\/[^#]*\/s\/[\w-]{10}\/?$/.test(raw)) {
+  try {
+    const page = await (await fetch(raw, { signal: AbortSignal.timeout(15000) })).text();
+    code = page.match(/FOLIO3D_CODE = "([\w-]+)"/)?.[1] || "";
+  } catch { code = ""; }
+}
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Same format as the share link: JSON, deflated, base64url.
