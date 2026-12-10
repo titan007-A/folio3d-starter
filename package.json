@@ -1,0 +1,7 @@
+{
+  "name": "folio3d-portfolio",
+  "private": true,
+  "description": "A 3D portfolio made with Folio3D, built from the FOLIO3D_PORTFOLIO code.",
+  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": ">=18" }
+}
